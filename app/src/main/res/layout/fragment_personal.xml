@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="userInfoData"
+            type="com.android.practice.food.data.model.UserInfoData" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/page_background"
+        android:paddingBottom="40dp">
+
+        <!-- 个人中心页的通用标题栏 -->
+        <fragment
+            android:id="@+id/title_bar_fragment"
+            android:name="com.android.practice.food.core.ui.component.titlebar.TitleBarFragment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 用户资料区 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/user_info_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="30dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title_bar_fragment">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/avatar"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:contentDescription="@string/content_description_user_avatar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/username"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@{userInfoData.username}"
+                android:textColor="@color/black"
+                android:textSize="25sp"
+                app:layout_constraintBottom_toBottomOf="@id/avatar"
+                app:layout_constraintEnd_toStartOf="@id/edit_btn"
+                app:layout_constraintStart_toEndOf="@id/avatar"
+                app:layout_constraintTop_toTopOf="@id/avatar" />
+
+            <ImageView
+                android:id="@+id/edit_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/title_user_info_edit"
+                android:src="@drawable/ic_edit"
+                app:layout_constraintBottom_toBottomOf="@id/avatar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/avatar" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 管理功能区 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/common_manage_layout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/user_info_layout">
+
+            <include
+                android:id="@+id/item_coupon"
+                layout="@layout/layout_personal_manage_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:backgroundDrawable="@{@drawable/bg_list_item_top}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:titleText="@{@string/label_coupon_manage}" />
+
+            <View
+                android:id="@+id/divider_1"
+                style="@style/Personal_ManageDivider"
+                android:layout_width="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/item_coupon" />
+
+            <include
+                android:id="@+id/item_address"
+                layout="@layout/layout_personal_manage_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:backgroundDrawable="@{@drawable/bg_list_item_center}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/divider_1"
+                app:titleText="@{@string/label_address_manage}" />
+
+            <View
+                android:id="@+id/divider_2"
+                style="@style/Personal_ManageDivider"
+                android:layout_width="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/item_address" />
+
+            <include
+                android:id="@+id/item_about"
+                layout="@layout/layout_personal_manage_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:backgroundDrawable="@{@drawable/bg_list_item_bottom}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/divider_2"
+                app:titleText="@{@string/label_about}" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 退出登录入口 -->
+        <TextView
+            android:id="@+id/btn_logout"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="50dp"
+            android:background="@drawable/bg_list_item_single"
+            android:gravity="center"
+            android:text="@string/label_logout"
+            android:textColor="@color/red_price"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/common_manage_layout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

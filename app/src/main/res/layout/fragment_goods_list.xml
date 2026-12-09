@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 商品页由标题栏、分类列表和商品列表组成。 -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- 复用初始工程的标题栏组件。 -->
+        <fragment
+            android:id="@+id/title_bar_fragment"
+            android:name="com.android.practice.food.core.ui.component.titlebar.TitleBarFragment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 左侧分类列表，宽度固定为 96dp。 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/category_list"
+            android:layout_width="96dp"
+            android:layout_height="0dp"
+            android:background="@color/black_5"
+            android:clipToPadding="false"
+            android:paddingBottom="100dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title_bar_fragment" />
+
+        <!-- 右侧商品列表，占据分类列表之外的剩余宽度。 -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/goods_list"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="100dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/category_list"
+            app:layout_constraintTop_toBottomOf="@id/title_bar_fragment" />
+
+        <!-- 首次加载时显示在列表中央。 -->
+        <ProgressBar
+            android:id="@+id/progress_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title_bar_fragment" />
+
+        <!-- 空数据和错误状态共用这个容器。 -->
+        <LinearLayout
+            android:id="@+id/state_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/white"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title_bar_fragment">
+
+            <ImageView
+                android:id="@+id/state_image"
+                android:layout_width="160dp"
+                android:layout_height="120dp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_empty" />
+
+            <TextView
+                android:id="@+id/state_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/label_empty_product_data"
+                android:textColor="@color/black_50"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+        <!-- 购物车底栏容器 -->
+        <FrameLayout
+            android:id="@+id/shopping_cart_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

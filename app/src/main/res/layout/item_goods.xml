@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 商品项布局：左侧商品图，右侧名称、描述和价格。 -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <!-- 当前商品在购物车中的数量 -->
+        <variable
+            name="goodsCountValue"
+            type="int" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <!-- 商品图片。 -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/goods_image"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_marginStart="8dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/img_default_store_image" />
+
+        <TextView
+            android:id="@+id/goods_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/black_90"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/goods_image"
+            app:layout_constraintTop_toTopOf="@id/goods_image"
+            tools:text="牛肉面" />
+
+        <TextView
+            android:id="@+id/goods_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/black_50"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@id/goods_name"
+            app:layout_constraintTop_toBottomOf="@id/goods_name"
+            tools:text="现熬牛骨汤，每日新鲜制作" />
+
+        <TextView
+            android:id="@+id/rmb_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/label_rmb"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@id/goods_desc"
+            app:layout_constraintTop_toBottomOf="@id/goods_desc" />
+
+        <TextView
+            android:id="@+id/goods_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="17sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/rmb_label"
+            app:layout_constraintStart_toEndOf="@id/rmb_label"
+            tools:text="20.5" />
+
+        <!-- 加号始终显示 -->
+        <ImageView
+            android:id="@+id/add_to_shopping_cart"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_shopping_cart_add"
+            app:layout_constraintTop_toTopOf="@id/goods_price"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 数量为 0 时隐藏数量和减号 -->
+        <TextView
+            android:id="@+id/goods_count"
+            android:layout_width="20dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text='@{String.valueOf(goodsCountValue)}'
+            tools:text="1"
+            android:visibility="@{goodsCountValue > 0 ? View.VISIBLE : View.GONE}"
+            app:layout_constraintTop_toTopOf="@id/add_to_shopping_cart"
+            app:layout_constraintBottom_toBottomOf="@id/add_to_shopping_cart"
+            app:layout_constraintEnd_toStartOf="@id/add_to_shopping_cart" />
+
+        <ImageView
+            android:id="@+id/remove_from_shopping_cart"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_shopping_cart_remove"
+            android:visibility="@{goodsCountValue > 0 ? View.VISIBLE : View.GONE}"
+            app:layout_constraintTop_toTopOf="@id/add_to_shopping_cart"
+            app:layout_constraintEnd_toStartOf="@id/goods_count" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

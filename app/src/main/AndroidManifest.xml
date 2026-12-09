@@ -21,6 +21,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".feature.account.login.LoginActivity" />
+        <activity android:name=".feature.account.register.RegisterActivity" />
+        <activity android:name=".feature.account.personal.edit.UserInfoEditActivity" />
+        <!-- 商品页需要在 Manifest 中注册后才能启动。 -->
+        <activity android:name=".feature.goods.GoodsListActivity" />
+        <!-- 订单详情页需要在 Manifest 中注册后才能启动。 -->
+        <activity android:name=".feature.order.detail.OrderDetailActivity" />
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
     </application>
 
 </manifest>

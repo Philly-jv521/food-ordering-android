@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 商品页容器：Activity 只提供 Fragment 容器，标题和内容由 GoodsListFragment 设置。 -->
+<androidx.fragment.app.FragmentContainerView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/goods_list_fragment"
+    android:name="com.android.practice.food.feature.goods.GoodsListFragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="orderData"
+            type="com.android.practice.food.data.model.OrderData" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 页面标题栏 -->
+        <fragment
+            android:id="@+id/title_bar_fragment"
+            android:name="com.android.practice.food.core.ui.component.titlebar.TitleBarFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- 加载提示 -->
+        <ProgressBar
+            android:id="@+id/progress_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <!-- 加载失败或订单不存在 -->
+        <include
+            android:id="@+id/stateLayout"
+            layout="@layout/layout_order_detail_state" />
+
+        <!-- 数据加载成功后显示的内容 -->
+        <ScrollView
+            android:id="@+id/content_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/order_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <include
+                    android:id="@+id/summary"
+                    layout="@layout/layout_order_detail_summary"
+                    app:orderData="@{orderData}" />
+
+                <include
+                    android:id="@+id/info"
+                    layout="@layout/layout_order_detail_info"
+                    app:orderData="@{orderData}" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</layout>

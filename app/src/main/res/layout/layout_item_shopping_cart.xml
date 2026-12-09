@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="shoppingCartData"
+            type="com.android.practice.food.data.model.ShoppingCartData" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <!-- 商品图片 -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/goods_image"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/img_default_store_image" />
+
+        <!-- 商品名称 -->
+        <TextView
+            android:id="@+id/goods_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@{shoppingCartData.goodsName}"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            app:layout_constraintStart_toEndOf="@id/goods_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/goods_image"
+            tools:text="牛肉面" />
+
+        <!-- 当前条目的商品小计 -->
+        <TextView
+            android:id="@+id/count_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text='@{"￥" + String.format("%.2f", shoppingCartData.countPrice)}'
+            android:textColor="#f00"
+            android:textSize="18sp"
+            app:layout_constraintStart_toStartOf="@id/goods_name"
+            app:layout_constraintTop_toBottomOf="@id/goods_name"
+            tools:text="￥20.50" />
+
+        <!-- 数量调节 -->
+        <LinearLayout
+            android:id="@+id/adjust_count_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/count_price">
+
+            <!-- 减号 -->
+            <ImageView
+                android:id="@+id/btn_decrease"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_shopping_cart_remove" />
+
+            <!-- 数量 -->
+            <TextView
+                android:id="@+id/count"
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text='@{"" + shoppingCartData.count}'
+                android:textColor="@color/black"
+                android:textSize="17sp"
+                tools:text="2" />
+
+            <!-- 加号 -->
+            <ImageView
+                android:id="@+id/btn_increase"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_shopping_cart_add" />
+
+        </LinearLayout>
+
+        <!-- 明细分隔线 -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/black_10"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/adjust_count_layout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

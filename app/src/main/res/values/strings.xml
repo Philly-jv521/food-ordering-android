@@ -18,6 +18,13 @@
     <string name="message_logging">登录中&#8230;</string>
     <string name="label_go_register">账号注册</string>
     <string name="toast_error_register">注册失败</string>
+    <string name="toast_error_network">网络异常，请检查网络后重试</string>
+    <string name="label_user_avatar">头&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;像</string>
+    <string name="content_description_user_avatar">用户头像</string>
+    <string name="content_description_back">返回</string>
+    <string name="toast_upload_avatar_failed">头像上传失败</string>
+    <string name="toast_update_avatar_failed">头像更新失败</string>
+    <string name="toast_crop_avatar_failed">图片裁剪失败</string>
     <string name="label_register_welcome">账号注册</string>
     <string name="label_avatar">头&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;像</string>
     <string name="label_username_register">用&#160;&#160;户&#160;&#160;名</string>
@@ -54,6 +61,7 @@
     <string name="message_create_order_confirm">确认创建订单吗？</string>
     <string name="message_creating_order">正在下单</string>
     <string name="message_create_order_failed">创建订单失败</string>
+    <string name="message_create_order_success">下单成功</string>
     <string name="label_unknown_product_name">已删除商品</string>
     <string name="title_order_detail">订单详情</string>
     <string name="label_pay_order">去支付</string>

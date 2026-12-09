@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 详情页容器，具体内容由 OrderDetailFragment 提供。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/order_detail_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />

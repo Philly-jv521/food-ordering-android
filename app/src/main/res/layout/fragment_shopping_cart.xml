@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.android.practice.food.feature.cart.ShoppingCartViewModel" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- 购物车底栏：金额和角标由 ViewModel 提供。 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bottom_layout"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/shopping_cart_bottom_bar_height"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_shopping_cart_bottom_bar"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <FrameLayout
+                android:id="@+id/icon_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/toggle_shopping_cart"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.toggleShoppingCartPanelVisibility()}"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_shopping_cart_full" />
+
+                <!-- 角标：购物车非空时显示。 -->
+                <TextView
+                    android:id="@+id/total_item_count"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="end|top"
+                    android:background="@drawable/bg_shopping_cart_count"
+                    android:gravity="center"
+                    android:text='@{viewModel.cartBadgeText}'
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:visibility='@{viewModel.cartBadgeVisible ? View.VISIBLE : View.INVISIBLE}'
+                    tools:text="2"
+                    tools:visibility="visible" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="@id/icon_layout"
+                app:layout_constraintStart_toEndOf="@id/icon_layout"
+                app:layout_constraintTop_toTopOf="@id/icon_layout">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_rmb"
+                    android:textColor="@color/white"
+                    android:textSize="20sp" />
+
+                <!-- 金额：由购物车列表汇总得到。 -->
+                <TextView
+                    android:id="@+id/total_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text='@{String.format("%.2f", viewModel.totalPrice)}'
+                    android:textColor="@color/white"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    tools:text="0.00" />
+
+            </LinearLayout>
+
+            <!-- 结算按钮暂不处理，订单创建在单元八实现。 -->
+            <Button
+                android:id="@+id/btn_create_order"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_shopping_cart_create_order"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/label_create_order"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                app:layout_constraintBottom_toBottomOf="@id/icon_layout"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/icon_layout" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- 明细面板位于底栏上方。 -->
+        <include
+            android:id="@+id/shopping_cart_panel"
+            layout="@layout/layout_shopping_cart_panel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toTopOf="@id/bottom_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:viewModel="@{viewModel}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

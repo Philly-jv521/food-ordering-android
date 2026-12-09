@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="orderData"
+            type="com.android.practice.food.data.model.OrderData" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 订单状态 -->
+        <TextView
+            android:id="@+id/status_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{orderData.orderStatusDesc}"
+            android:textColor="@color/black"
+            android:textSize="28sp" />
+
+        <!-- 支付与倒计时 -->
+        <LinearLayout
+            android:id="@+id/layout_pay_order"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_order_list_item"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text='@{"订单总价: ￥" + orderData.totalPrice}'
+                android:textSize="22sp" />
+
+            <!-- 剩余支付时间 -->
+            <TextView
+                android:id="@+id/pay_remain_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="剩余支付时间: 15:00" />
+
+            <!-- 支付入口，单元九接入 -->
+            <Button
+                android:id="@+id/pay_btn"
+                style="@style/Primary_Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/label_pay_order" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>
